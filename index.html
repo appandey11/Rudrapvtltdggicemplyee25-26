@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Information System - RUDRA PVT. LTD.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            margin: 20px;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #ffcc00;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+        
+        .header h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            border: 2px solid white;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .input-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .input-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group label i {
+            color: #1a2980;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ced4da;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background: white;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-control:focus {
+            border-color: #1a2980;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 41, 128, 0.2), inset 0 2px 5px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+        
+        .btn:hover::after {
+            left: 120%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .result-section {
+            display: none;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.6s ease-out;
+            position: relative;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-title {
+            text-align: center;
+            color: #1a2980;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #26d0ce;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        .result-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #ffcc00;
+            border-radius: 2px;
+        }
+        
+        .employee-card {
+            background: linear-gradient(135deg, #ffffff, #f5f7fa);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #1a2980;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .employee-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            border-left: 80px solid transparent;
+            border-top: 80px solid #26d0ce;
+            opacity: 0.1;
+        }
+        
+        .employee-info {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(26, 41, 128, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #1a2980;
+            font-size: 1.2rem;
+        }
+        
+        .info-content {
+            flex: 1;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .info-value {
+            color: #1a2980;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+        
+        .coming-soon {
+            text-align: center;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-top: 30px;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coming-soon::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 8px 25px rgba(255, 94, 98, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.95rem;
+            border-top: 1px solid #dee2e6;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.02);
+        }
+        
+        .instructions {
+            background: linear-gradient(135deg, #e6f7ff, #d1ecff);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #1890ff;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions h3 {
+            color: #1890ff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .instructions i {
+            color: #1890ff;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 650px) {
+            .header h1 {
+                font-size: 2rem;
+                padding: 0 10px;
+            }
+            
+            .header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .input-section, .result-section {
+                padding: 20px;
+            }
+            
+            .employee-card {
+                padding: 20px;
+            }
+            
+            .info-value {
+                font-size: 1.1rem;
+            }
+            
+            .logo {
+                width: 50px;
+                height: 50px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .logo i {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+            </div>
+            <h1>RUDRA PVT. LTD. AND CONSULTANCY SERVICE</h1>
+            <h2>Employee Information Portal</h2>
+        </div>
+        
+        <div class="content">
+            <div class="input-section">
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> How to use this system:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Enter your full name in the Name field</li>
+                        <li><i class="fas fa-check-circle"></i> Enter your Date of Birth in DD/MM/YYYY format</li>
+                        <li><i class="fas fa-check-circle"></i> Click "Get Employee Details" to view your information</li>
+                        <li><i class="fas fa-lightbulb"></i>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Full Name:</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dob"><i class="fas fa-calendar-alt"></i> Date of Birth (DD/MM/YYYY):</label>
+                    <input type="text" id="dob" class="form-control" placeholder="Enter your date of birth">
+                </div>
+                
+                <button id="submitBtn" class="btn">
+                    <i class="fas fa-id-card"></i> Get Employee Details
+                </button>
+            </div>
+            
+            <div class="result-section" id="resultSection">
+                <h2 class="result-title">Employee Information</h2>
+                
+                <div class="employee-card">
+                    <div class="employee-info">
+                        <div class="info-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Employee Name</div>
+                            <div class="info-value" id="empName">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-info">
+                        <div class="info-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Designation</div>
+                            <div class="info-value" id="empPost">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-info">
+                        <div class="info-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Date of Birth</div>
+                            <div class="info-value" id="empDob">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-info">
+                        <div class="info-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Employee ID</div>
+                            <div class="info-value" id="empId">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-info">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Posting Location</div>
+                            <div class="info-value" id="empLocation">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="coming-soon" id="schoolAllotment">
+                        <i class="fas fa-school"></i> School Allotment: Coming Soon
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            &copy; 2023 RUDRA PVT. LTD. AND CONSULTANCY SERVICE | Employee Information System
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const dob = document.getElementById('dob').value.trim();
+            
+            if (!name || !dob) {
+                alert('Please enter both name and date of birth');
+                return;
+            }
+            
+            // Employee data based on DOB
+            let employeeData = {
+                name: name,
+                post: 'Peon',
+                dob: dob,
+                id: 'ggic/25/26/m/000',
+                location: 'Not assigned'
+            };
+            
+            // Specific employee records
+            if (dob === '12/05/1997') {
+                employeeData = {
+                    name: 'Shailesh Sahani',
+                    post: 'Peon',
+                    dob: '12/05/1997',
+                    id: 'ggic/25/26/m/127',
+                    location: 'Khushinagar'
+                };
+            } else if (dob === '10/06/1998') {
+                employeeData = {
+                    name: 'Suraj Sharma',
+                    post: 'Peon',
+                    dob: '10/06/1998',
+                    id: 'ggic/25/26/m/124',
+                    location: 'Maharajganj'
+                };
+            }
+            
+            // Update the result section
+            document.getElementById('empName').textContent = employeeData.name;
+            document.getElementById('empPost').textContent = employeeData.post;
+            document.getElementById('empDob').textContent = employeeData.dob;
+            document.getElementById('empId').textContent = employeeData.id;
+            document.getElementById('empLocation').textContent = employeeData.location;
+            
+            // Show the result section
+            document.getElementById('resultSection').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('resultSection').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+        
+        // Allow form submission with Enter key
+        document.getElementById('dob').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('submitBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
